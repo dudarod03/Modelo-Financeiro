@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- Para o layout se adaptar ao tamanho do celular -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#b66be8">
+    <title>Finanças — Protótipo</title>
+
+    <!-- Chamada Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="../css/modelo_financeiro.css">
+</head>
+
+<body>
+    
+    <main class="app">
+
+        <!-- /************ Tela Principal ************/ -->
+        <section class="screen" >
+
+            <!-- Campo de pesquisa -->
+            <div class="search">
+                <i class="fa-solid fa-magnifying-glass" ></i>
+                <input type="text" id="searchCategory" placeholder="Pesquisar...">
+            </div>
+
+            <!-- Gráfico -->
+            <div class="chart-card">
+                <!-- Título e período analisado -->
+                <div class="chart-header">
+                    <span class="chart-title">Saldo mensal</span>
+                    <span class="chart-period">Jan a Dez de 2026</span>
+                </div>
+
+                <svg viewBox="0 0 440 160" >
+
+                    <polyline points="12,112 48,91 84,107 120,91 158,58 194,70 230,51 266,64 302,82 338,96 374,74 426,36" />
+                    <circle cx="194" cy="70" r="3.2" />
+                    <!-- Valor destacado: saldo de junho -->
+                    <rect x="156" y="39" width="76" height="19" rx="3" fill="#fff" />
+                    <text x="194" y="52" text-anchor="middle" class="chart-label">R$ 982,97</text>
+
+                    <!-- Meses na parte inferior do código -->
+                    <g class="chart-axis">
+                        <text x="12" y="152" text-anchor="start">Jan</text>
+                        <text x="84" y="152" text-anchor="middle">Mar</text>
+                        <text x="194" y="152" text-anchor="middle" class="active">Jun</text>
+                        <text x="302" y="152" text-anchor="middle">Set</text>
+                        <text x="426" y="152" text-anchor="end">Dez</text>
+                    </g>
+                </svg>
+
+                <!-- Observação em destaque no gráfico -->
+                <p class="chart-caption">Saldo ao fim de cada mês. Em destaque: junho de 2026.</p>
+            </div>
+
+            <!-- Categorias -->
+            <div class="category-list" id="overviewCategories">
+                <div class="category-row"><i class="fa-solid fa-utensils" ></i>Alimentação</div>
+                <div class="category-row"><i class="fa-solid fa-book" ></i>Educação</div>
+                <div class="category-row"><i class="fa-solid fa-coins" ></i>Investimento</div>
+                <div class="category-row"><i class="fa-solid fa-capsules" ></i>Farmácia</div>
+                <div class="category-row"><i class="fa-solid fa-bus" ></i>Transporte</div>
+            </div>
+
+            <!-- Botões inferiores -->
+            <nav class="pagination" >
+                <button type="button" ></button>
+                <button type="button" ></button>
+                <button type="button" class="active" ></button>
+                <button type="button" ></button>
+                <button type="button" ></button>
+            </nav>
+        </section>
+        <!-- /************ Fim da Tela principal ************/ -->
+
+        <!-- /************ Tela de Perfil do Usuário ************/ -->
+        <section class="screen" >
+
+            <!-- Foto de Perfil e dados do Usuário -->
+            <div class="profile-head">
+               
+                <svg class="avatar" viewBox="0 0 100 100" >
+                    <circle cx="50" cy="50" r="50" fill="#b66be8" />
+                    <circle cx="50" cy="38" r="12" fill="#f5e9ff" />
+                    <path d="M24 100 C24 70 38 58 50 58 C62 58 76 70 76 100 Z" fill="#f5e9ff" />
+                </svg>
+
+                <h1 class="profile-name">Nome do perfil</h1>
+                <div class="skeleton"></div>
+                <div class="skeleton"></div>
+                <a class="profile-link" href="#perfil">Meu perfil</a>
+            </div>
+
+            <!-- Configurações e opções de consulta -->
+            <div class="settings">
+                
+                <a class="setting" href="#resumo">
+                    <i class="setting-icon fa-solid fa-chart-line" ></i>
+                    <div class="setting-text">Resumo financeiro<small>Gastos por categoria e saldo do mês</small></div>
+                    <i class="chevron fa-solid fa-chevron-right" ></i>
+                </a>
+                <a class="setting" href="#">
+                    <i class="setting-icon fa-regular fa-address-card" ></i>
+                    <div class="setting-text">Dados pessoais<small>Nome, e-mail, telefone e CPF</small></div>
+                    <i class="chevron fa-solid fa-chevron-right" ></i>
+                </a>
+                <a class="setting" href="#">
+                    <i class="setting-icon fa-solid fa-sliders" ></i>
+                    <div class="setting-text">Preferências<small>Idioma, moeda e aparência do app</small></div>
+                    <i class="chevron fa-solid fa-chevron-right" ></i>
+                </a>
+                <a class="setting" href="#">
+                    <i class="setting-icon fa-solid fa-arrow-trend-up" ></i>
+                    <div class="setting-text">Metas financeiras<small>Defina e acompanhe seus objetivos</small></div>
+                    <i class="chevron fa-solid fa-chevron-right" ></i>
+                </a>
+                <a class="setting" href="#">
+                    <i class="setting-icon fa-regular fa-bell" ></i>
+                    <div class="setting-text">Notificações<small>Alertas de gastos, vencimentos e metas</small></div>
+                    <i class="chevron fa-solid fa-chevron-right" ></i>
+                </a>
+                <a class="setting" href="#">
+                    <i class="setting-icon fa-solid fa-shield-halved" ></i>
+                    <div class="setting-text">Segurança<small>Senha, biometria e aparelhos conectados</small></div>
+                    <i class="chevron fa-solid fa-chevron-right" ></i>
+                </a>
+            </div>
+
+            <!-- Botões inferiores -->
+            <nav class="pagination" >
+                <button type="button" ></button>
+                <button type="button" ></button>
+                <button type="button" ></button>
+                <button type="button" ></button>
+                <button type="button" class="active" ></button>
+            </nav>
+        </section>
+        <!-- /************ Fim da Tela do Usuário ************/ -->
+
+        <!-- /************ Tela de Transações ************/ -->
+        <section class="screen transactions-screen">
+
+            <!-- Título da tela e opções de consulta -->
+            <h1>Transações</h1>
+            <div class="filters">
+                <button type="button" class="active" data-filter="all">Todos</button>
+                <button type="button" data-filter="out">Enviados</button>
+                <button type="button" data-filter="in">Entradas</button>
+            </div>
+
+            <!-- Painel de Transações -->
+            <div class="transactions-panel">
+                <div id="transactionList">
+                    <div class="transaction" data-type="in"><span class="dot dot-blue"></span><span     
+                    class="name">Estágio X</span><span class="amount positive">1.000,00</span></div>
+
+                    <div class="transaction" data-type="out"><span class="dot dot-yellow"></span><span class="name">Supermercado</span><span class="amount negative">-57,48</span></div>
+
+                    <div class="transaction" data-type="out"><span class="dot dot-teal"></span><span class="name">Transporte (Ônibus)</span><span class="amount negative">-10,00</span></div>
+
+                    <div class="transaction" data-type="in"><span class="dot dot-pink"></span><span class="name">Cashback Cartão</span><span class="amount positive">5,00</span></div>
+
+                    <div class="transaction" data-type="out"><span class="dot dot-lemon"></span><span class="name">Café da Manhã</span><span class="amount negative">-5,00</span></div>
+
+                    <div class="transaction" data-type="out"><span class="dot dot-coral"></span><span class="name">Aluguel</span><span class="amount negative">-850,00</span></div>
+
+                    <div class="transaction" data-type="out"><span class="dot dot-mint"></span><span class="name">Conta de Luz</span><span class="amount negative">-134,72</span></div>
+
+                    <div class="transaction" data-type="out"><span class="dot dot-lilac"></span><span class="name">Streaming (Netflix)</span><span class="amount negative">-39,90</span></div>
+
+                    <div class="transaction" data-type="in"><span class="dot dot-aqua"></span><span class="name">Salário</span><span class="amount positive">3.200,00</span></div>
+
+                    <div class="transaction" data-type="out"><span class="dot dot-rose"></span><span class="name">Farmácia</span><span class="amount negative">-45,30</span></div>
+
+                    <div class="transaction" data-type="out"><span class="dot dot-violet"></span><span class="name">Internet / Telefone</span><span class="amount negative">-89,99</span></div>
+                </div>
+
+                <!-- Botões inferiores -->
+                <nav class="pagination" >
+                    <button type="button" ></button>
+                    <button type="button" class="active" ></button>
+                    <button type="button" ></button>
+                    <button type="button" ></button>
+                    <button type="button" ></button>
+                </nav>
+            </div>
+        </section>
+        <!-- /************ Fim da Tela de Transações ************/ -->
+
+        <!-- /************ Tela de Resumo Financeiro ************/ -->
+        <section class="screen" id="resumo" >
+
+            <h1>Resumo financeiro</h1>
+            <!-- Período analisado -->
+            <p class="screen-subtitle">Junho de 2026</p>
+
+            <!-- Gráfico -->
+            <div class="donut-wrap">
+                <div class="donut" >
+                    <div class="donut-center"><span><small>Total gasto</small>R$ 1.000,00</span></div>
+                </div>
+            </div>
+
+            <!-- Base de cálculo dos percentuais -->
+            <p class="note">Cada percentual é a parte da categoria no total de gastos do mês (R$ 1.000,00).</p>
+
+            <!-- Categorias, porcentagens e valores -->
+            <div class="legend">
+                <div class="legend-row"><i class="fa-solid fa-utensils"></i><span class="label">Alimentação</span>
+                    <div class="bar"><span class="fill-purple"></span></div><span class="percent">28%<small>R$ 280,00</small></span>
+                </div>
+
+                <div class="legend-row"><i class="fa-solid fa-book"></i><span class="label">Educação</span>
+                    <div class="bar"><span class="fill-blue"></span></div><span class="percent">18%<small>R$ 180,00</small></span>
+                </div>
+
+                <div class="legend-row"><i class="fa-solid fa-coins"></i><span class="label">Investimento</span>
+                    <div class="bar"><span class="fill-green"></span></div><span class="percent">12%<small>R$ 120,00</small></span>
+                </div>
+
+                <div class="legend-row"><i class="fa-solid fa-capsules" ></i><span class="label">Farmácia</span>
+                    <div class="bar"><span class="fill-pink"></span></div><span class="percent">10%<small>R$ 100,00</small></span>
+                </div>
+
+                <div class="legend-row"><i class="fa-solid fa-bus"></i><span class="label">Transporte</span>
+                    <div class="bar"><span class="fill-yellow"></span></div><span class="percent">8%<small>R$ 80,00</small></span>
+                </div>
+
+                <div class="legend-row"><i class="fa-solid fa-ellipsis"></i><span class="label">Outros</span>
+                    <div class="bar"><span class="fill-gray"></span></div><span class="percent">24%<small>R$ 240,00</small></span>
+                </div>
+            </div>
+
+            <!-- Botões inferiores -->
+            <nav class="pagination">
+                <button type="button" ></button>
+                <button type="button" ></button>
+                <button type="button" class="active"></button>
+                <button type="button" ></button>
+                <button type="button"></button>
+            </nav>
+        </section>
+        <!-- /************ Fim da Tela de Resumo Financeiro ************/ -->
+
+    </main>
+   
+</body>
+
+</html>
